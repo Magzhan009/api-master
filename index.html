@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .top {
+        background-color: rgb(182, 220, 253);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        padding: 0 20px;
+      }
+      .top p {
+        border-right: 1px solid black;
+        padding-right: 20px;
+      }
+      img {
+        width: 150px;
+      }
+      .img {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top">
+        <p>intro</p>
+        <p>preview</p>
+        <p>api url</p>
+        <p>hints</p>
+      </div>
+      <h1>What will you build?</h1>
+      <div class="img">
+        <img src="earth.png" />
+        <h1>Wikipedia api</h1>
+        <div class="search">
+          <input type="text" placeholder="Enter an article name" />
+          <button>search</button>
+        </div>
+      </div>
+      <div class="cards"></div>
+    </div>
+  </body>
+  <script>
+    const btn = document.querySelector("button");
+    const input = document.querySelector("input");
+    const box = document.querySelector(".cards");
+    const URL = "./article.json";
+
+    btn.addEventListener("click", async function () {
+      const promise = await fetch(URL);
+      const data = await promise.json();
+      console.log(data.articles);
+
+      box.innerHTML = ``;
+
+      for (let i = 0; i < data.articles.length; i++) {
+        const currentCard = data.articles[i].title.toLowerCase().trim();
+        const int = input.value.trim();
+
+        if (currentCard.includes(int.toLowerCase())) {
+          const card = document.createElement("div");
+          card.innerHTML = `
+          <div class="card">
+      <img src="${data.articles[i].image}" />
+      <h2>${data.articles[i].title}</h2>
+      <p>${data.articles[i].description}</p>
+      <b>${data.articles[i].tags}</b>
+    </div>`;
+          box.appendChild(card);
+        }
+      }
+    });
+  </script>
+</html>
